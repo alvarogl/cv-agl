@@ -126,17 +126,9 @@ const contactItems = [
           <p class="section-note">{site.skills.note}</p>
         </div>
 
-        <div class="skills-grid">
+        <div class="skills-cloud" aria-label={site.skills.title}>
           {resumeData.skills.map((skill) => (
-            <article class="skill-card">
-              <div class="skill-header">
-                <h3>{skill.name}</h3>
-                <span>{skill.proficiency}%</span>
-              </div>
-              <div class="skill-bar" aria-hidden="true">
-                <span style={`width: ${skill.proficiency}%`}></span>
-              </div>
-            </article>
+            <span class:list={['skill-tag', `skill-tag-${skill.importance}`]} tabindex="0">{skill.name}</span>
           ))}
         </div>
       </section>

@@ -99,8 +99,7 @@ img {
 .header-actions,
 .hero-actions,
 .hero-meta,
-.contact-grid,
-.skill-header {
+.contact-grid {
   display: flex;
   align-items: center;
 }
@@ -366,8 +365,7 @@ img {
   text-transform: uppercase;
 }
 
-.timeline-meta h3,
-.skill-card h3 {
+.timeline-meta h3 {
   margin: 0;
   font-size: 1.15rem;
 }
@@ -392,42 +390,45 @@ img {
   line-height: 1.65;
 }
 
-.skills-grid {
-  display: grid;
-  gap: 16px;
+.skills-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
   margin-top: 28px;
 }
 
-.skill-card {
-  padding: 18px 18px 20px;
-  border-radius: var(--radius-md);
-  background: var(--surface-strong);
-  border: 1px solid rgba(58, 44, 29, 0.08);
-}
-
-.skill-header {
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.skill-header span {
-  color: var(--accent-strong);
-  font-weight: 800;
-}
-
-.skill-bar {
-  height: 10px;
-  margin-top: 16px;
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: .4em .75em;
   border-radius: 999px;
-  background: rgba(58, 44, 29, 0.08);
-  overflow: hidden;
+  border: 1px solid rgba(166, 105, 61, .2);
+  background: rgba(255, 253, 250, .82);
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
-.skill-bar span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #c48752 0%, #7a5f4f 100%);
+.skill-tag:hover,
+.skill-tag:focus-visible {
+  transform: translateY(-2px) rotate(-1deg);
+  background: #fffaf5;
+  color: var(--accent-strong);
+  box-shadow: 0 8px 18px rgba(80, 48, 26, .12);
+  outline: none;
+}
+
+.skill-tag:focus-visible { outline: 3px solid #f6a27d; outline-offset: 3px; }
+.skill-tag-primary { color: var(--accent-strong); font-size: clamp(1.25rem, 2.4vw, 1.85rem); }
+.skill-tag-strong { color: var(--text); font-size: clamp(1rem, 1.7vw, 1.25rem); }
+
+@media print {
+  .skill-tag:not(.skill-tag-primary) { display: none; }
+  .skill-tag-primary { font-size: 11pt; }
 }
 
 .contact-grid {
@@ -632,8 +633,6 @@ body {
   font-size: .86rem;
   line-height: 1.6;
 }
-.skill-card { box-shadow: 0 4px 16px rgba(30,42,52,.04); }
-.skill-bar span { background: linear-gradient(90deg, #f28f68, #bb6952); }
 .contact-card { background: var(--text); color: #f8f3ea; }
 .contact-card::before { background: radial-gradient(circle at 90% 10%, rgba(217,119,80,.28), transparent 28%); }
 .contact-card .section-heading h2 { color: #f8f3ea; }

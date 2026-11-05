@@ -36,8 +36,8 @@
         },
         "skills": {
             "eyebrow": "Core skills",
-            "title": "Technology strengths",
-            "note": "Representative strengths rather than an exhaustive stack list."
+            "title": "Technology focus",
+            "note": "A visual map of the technologies and work I most often lead with."
         },
         "contact": {
             "eyebrow": "Contact",
@@ -285,24 +285,52 @@
     ],
     "skills": [
         {
-            "name": "JAVA & Spring",
-            "proficiency": 90
+            "name": "Java & JVM",
+            "importance": "primary"
         },
         {
-            "name": "NodeJS (Express)",
-            "proficiency": 75
+            "name": "Cloud architecture",
+            "importance": "primary"
         },
         {
-            "name": "Javascript & Typescript",
-            "proficiency": 70
+            "name": "Enterprise integrations",
+            "importance": "primary"
         },
         {
-            "name": "Frontend (React, Angular, HTML5, CSS)",
-            "proficiency": 55
+            "name": "API design",
+            "importance": "strong"
         },
         {
-            "name": "Docker",
-            "proficiency": 80
+            "name": "AWS",
+            "importance": "strong"
+        },
+        {
+            "name": "Scala",
+            "importance": "strong"
+        },
+        {
+            "name": "Distributed systems",
+            "importance": "strong"
+        },
+        {
+            "name": "PostgreSQL",
+            "importance": "standard"
+        },
+        {
+            "name": "CI/CD",
+            "importance": "standard"
+        },
+        {
+            "name": "Production reliability",
+            "importance": "standard"
+        },
+        {
+            "name": "Node.js & TypeScript",
+            "importance": "strong"
+        },
+        {
+            "name": "AI-assisted engineering",
+            "importance": "primary"
         }
     ]
 }

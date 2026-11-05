@@ -24,6 +24,7 @@ const loadImage = (src) => new Promise((resolve, reject) => {
 export async function generateResumePdf() {
   const pdf = new jsPDF({ format: 'a4', unit: 'mm', compress: true });
   const { contact, about, experiences, skills, education, languages } = resumeData;
+  const primarySkills = skills.filter((skill) => skill.importance === 'primary');
   const portrait = await loadImage(portraitUrl.src);
   const contentX = 51;
   const contentWidth = page.width - page.margin - contentX;
@@ -132,7 +133,7 @@ export async function generateResumePdf() {
     setText(10, 'bold', colors.ink);
     pdf.text(title, page.margin + 6, y + 1);
     pdf.setDrawColor(...colors.rule);
-    pdf.line(page.margin + 32, y, page.width - page.margin, y);
+    pdf.line(page.margin + 9 + pdf.getTextWidth(title), y, page.width - page.margin, y);
     y += 8;
   };
 
@@ -187,16 +188,7 @@ export async function generateResumePdf() {
   experiences.forEach(experience);
 
   section('CORE SKILLS');
-  skills.forEach((skill) => {
-    ensureSpace(6);
-    setText(8.8, 'bold');
-    pdf.text(skill.name, page.margin, y);
-    setText(8.8, 'bold', colors.accent);
-    pdf.text(`${skill.proficiency}%`, page.width - page.margin, y, { align: 'right' });
-    pdf.setDrawColor(...colors.rule);
-    pdf.line(page.margin, y + 1.5, page.width - page.margin, y + 1.5);
-    y += 5;
-  });
+  writeWrapped(primarySkills.map((skill) => skill.name).join(' | '), page.margin, page.width - page.margin * 2, 9, 'bold', 4.5, colors.accent);
   y += 3;
 
   section('EDUCATION AND LANGUAGES');
